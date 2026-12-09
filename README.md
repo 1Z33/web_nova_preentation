@@ -19,6 +19,13 @@ Studio digital premium basé à Lubumbashi, RDC, spécialisé dans la conception
 - `assets/js/` — interactions des pages.
 - `design/`, `showroom/`, `dashboard/`, `docs/` — documentation et cadrage du projet.
 
+## Direction visuelle et photographies
+
+- Le showroom Atelier Noir utilise des photographies de produits issues d'Unsplash, avec les crédits des photographes et le lien vers la licence affichés dans la page.
+- Les images sont chargées depuis le CDN Unsplash : une connexion Internet est nécessaire pour les afficher.
+- Les visuels illustrent l'univers et les catégories de la boutique. Ils ne garantissent pas que les objets photographiés correspondent exactement aux références fictives, aux descriptions ou aux prix de la démonstration.
+- Les noms, caractéristiques commerciales, variantes et tarifs du catalogue restent des données fictives de présentation.
+
 ## Publication
 
 Le workflow `.github/workflows/pages.yml` déploie le contenu statique à chaque push sur `main`. Vérifier son exécution dans l'onglet **Actions**. Si GitHub demande une activation initiale, ouvrir **Settings → Pages**, choisir **GitHub Actions** comme source, puis relancer le workflow.
