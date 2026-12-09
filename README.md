@@ -9,7 +9,8 @@ Studio digital premium basé à Lubumbashi, RDC, spécialisé dans la conception
 - Scène 3D WebGL avec Three.js chargée à la demande, avec repli visuel si WebGL ou le CDN est indisponible.
 - Animations cinématiques et progression du défilement.
 - Showroom autonome avec recherche, filtres, panier et commande simulée.
-- Espace marchand avec suivi des commandes, ventes simulées et catalogue.
+- Espace marchand avec filtres et statuts de commandes, export CSV, indicateurs et ajustement local du stock de démonstration.
+- Formulaire de demande de projet qui prépare un brief à envoyer sur WhatsApp.
 - Stockage local du navigateur pour relier showroom et dashboard sur le même appareil.
 
 ## Pages
@@ -22,7 +23,7 @@ Studio digital premium basé à Lubumbashi, RDC, spécialisé dans la conception
 - `docs/ROADMAP.md` — état du projet, configuration restante et limites.
 
 ## Contact WhatsApp
-Le lien de contact est préparé dans `assets/js/whatsapp.js`. Renseigner le numéro officiel au format international (chiffres uniquement) avant publication. Aucun numéro n'est inventé.
+Le lien de contact est préparé dans `assets/js/whatsapp.js`. Le numéro de contact est déjà configuré dans le script. Vérifier qu’il correspond toujours au contact officiel avant toute publication.
 - `design/`, `showroom/`, `dashboard/`, `docs/` — documentation et cadrage du projet.
 
 ## Direction visuelle et photographies
@@ -42,9 +43,11 @@ Le workflow `.github/workflows/pages.yml` déploie le contenu statique à chaque
 2. Rechercher ou filtrer des produits, puis les ajouter au panier.
 3. Confirmer une commande de démonstration.
 4. Ouvrir `dashboard.html` dans le même navigateur et vérifier la commande et les indicateurs.
+5. Changer le statut d’une commande, filtrer la liste et tester l’export CSV.
+6. Ajuster les stocks de démonstration et tester le formulaire de projet depuis la page d’accueil.
 
 ## Limites
 
-Les produits, prix et commandes sont fictifs. Les commandes sont enregistrées uniquement dans le stockage local du navigateur : elles ne sont ni centralisées ni partagées entre appareils ou visiteurs. Il n'y a pas de compte sécurisé, de gestion de stock serveur, ni de paiement réel. Ces fonctions nécessiteront un backend ou un service externe.
+Les produits, prix et commandes sont fictifs. Les commandes sont enregistrées uniquement dans le stockage local du navigateur : elles ne sont ni centralisées ni partagées entre appareils ou visiteurs. Les statuts de commande et les stocks modifiés dans le dashboard restent des données locales de démonstration. Il n'y a pas de compte sécurisé, de gestion de stock serveur, ni de paiement réel. Ces fonctions nécessiteront un backend ou un service externe.
 
 Le site est une démonstration statique évolutive. La scène 3D du hero utilise Three.js via CDN et reste décorative. La gestion complète du catalogue et les intégrations de paiement restent des étapes de développement distinctes.
