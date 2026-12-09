@@ -177,11 +177,11 @@ const loadThree=async()=>{
     const amount=isCurrent?1-mix:mix;
     const direction=isCurrent?-1:1;
     const enter=clamp(amount,0,1);
-    g.scale.setScalar(.82+.18*enter);
-    g.rotation.y=(g.userData.baseRotation||0)+direction*(1-enter)*1.05+Math.sin(time*.8+i)*.025;
-    g.rotation.x=direction*(1-enter)*.24;
-    g.position.z=(1-enter)*-1.2;
     if(g.userData.animate)g.userData.animate(time);
+    g.scale.setScalar(.82+.18*enter);
+    g.rotation.y+=direction*(1-enter)*1.05+Math.sin(time*.8+i)*.025;
+    g.rotation.x+=direction*(1-enter)*.24;
+    g.position.z=(1-enter)*-1.2;
    });
   }
   function resize(){
