@@ -4,40 +4,34 @@ Studio digital premium basé à Lubumbashi, RDC, spécialisé dans la conception
 
 ## Technologie
 
-- HTML5, CSS3 et JavaScript natif.
-- Aucun serveur ni étape de compilation nécessaire.
-- Animations d'apparition avec Intersection Observer.
-- Démonstration de panier et de commande exécutée dans le navigateur.
-- Mise en page responsive et prise en compte de `prefers-reduced-motion`.
+- HTML5, CSS3 et JavaScript natif : aucun serveur ni compilation.
+- GitHub Actions pour publier automatiquement sur GitHub Pages.
+- Showroom autonome avec recherche, filtres, panier et commande simulée.
+- Espace marchand avec suivi des commandes, ventes simulées et catalogue.
+- Stockage local du navigateur pour relier showroom et dashboard sur le même appareil.
 
-## Lancer le projet
+## Pages
 
-Ouvrir simplement `index.html` dans un navigateur, ou utiliser l'aperçu local de VS Code.
+- `index.html` — présentation du studio et aperçu de l'expérience.
+- `showroom.html` — boutique interactive Atelier Noir.
+- `dashboard.html` — espace marchand de démonstration.
+- `assets/css/` — styles et responsive.
+- `assets/js/` — interactions des pages.
+- `design/`, `showroom/`, `dashboard/`, `docs/` — documentation et cadrage du projet.
 
-## Publier sur GitHub Pages
+## Publication
 
-1. Ouvrir **Settings** dans le dépôt GitHub.
-2. Aller dans **Pages**.
-3. Dans **Build and deployment**, choisir **Deploy from a branch**.
-4. Sélectionner la branche `main` et le dossier `/ (root)).
-5. Enregistrer. GitHub Pages publiera le site à partir de `index.html`.
+Le workflow `.github/workflows/pages.yml` déploie le contenu statique à chaque push sur `main`. Vérifier son exécution dans l'onglet **Actions**. Si GitHub demande une activation initiale, ouvrir **Settings → Pages**, choisir **GitHub Actions** comme source, puis relancer le workflow.
 
-Le dépôt est prêt pour une publication statique. L'activation effective de GitHub Pages reste à faire dans les paramètres du dépôt si elle n'est pas déjà activée.
+## Tester le parcours
 
-## Structure
+1. Ouvrir `showroom.html`.
+2. Rechercher ou filtrer des produits, puis les ajouter au panier.
+3. Confirmer une commande de démonstration.
+4. Ouvrir `dashboard.html` dans le même navigateur et vérifier la commande et les indicateurs.
 
-- `index.html` — page d'accueil et showroom de démonstration.
-- `assets/css/styles.css` — identité visuelle, responsive et animations.
-- `assets/js/main.js` — navigation, panier et simulation de commande.
-- `design/` — direction artistique et identité.
-- `showroom/` — spécification du showroom complet.
-- `dashboard/` — spécification de l'espace marchand.
-- `docs/` — documentation du projet.
+## Limites
 
-## Limites de la démonstration
+Les produits, prix et commandes sont fictifs. Les commandes sont enregistrées uniquement dans le stockage local du navigateur : elles ne sont ni centralisées ni partagées entre appareils ou visiteurs. Il n'y a pas de compte sécurisé, de gestion de stock serveur, ni de paiement réel. Ces fonctions nécessiteront un backend ou un service externe.
 
-Les produits, prix, ventes et commandes sont fictifs. La commande simulée met à jour le dashboard dans la page ouverte, mais n'est pas enregistrée sur un serveur et n'est pas partagée entre plusieurs appareils ou visiteurs. Les comptes sécurisés, les paiements réels, la gestion multi-utilisateur et la persistance centralisée nécessiteront un backend ou un service externe.
-
-## Direction produit
-
-Web Nova conserve son ambition : présentation cinématique, univers de boutiques distincts, showroom interactif, dashboard marchand, portfolio et parcours de contact. Le choix d'une architecture statique concerne le mode de publication, pas la direction créative du produit.
+Le site est une démonstration statique évolutive. Les animations cinématiques avancées, les scènes 3D WebGL, la gestion complète du catalogue et les intégrations de paiement restent des étapes de développement distinctes.
