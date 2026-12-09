@@ -39,7 +39,8 @@ if (!fs.existsSync(marketingCss)) errors.push('Missing immersive marketing style
 if (!home.includes('id="project-form"')) errors.push('Homepage is missing the project intake form.');
 if (!home.includes('assets/css/contact-form.css')) errors.push('Homepage is missing the project form stylesheet.');
 if (!home.includes('class="cinematic-journey"')) errors.push('Homepage is missing the immersive scroll chapter.');
-if (!home.includes('class="journey-canvas"')) errors.push('Homepage is missing the 3D cinematic canvas.');
+if (!home.includes('class="journey-visual"')) errors.push('Homepage is missing the cinematic visual stage.');
+if ((home.match(/class="journey-shot(?: journey-[a-z-]+)?(?: is-active)?"/g) || []).length !== 7) errors.push('Cinematic visual stage must contain seven scenes.');
 if ((home.match(/class="journey-chapter(?: is-active)?"/g) || []).length !== 7) errors.push('Immersive journey must contain seven narrative chapters.');
 for (const id of ['merchant-lab','merchant-name','merchant-sector','merchant-photo','sim-visitors','sim-conversion','sim-basket','sim-revenue','preview-store']) { if (!home.includes('id="' + id + '"')) errors.push('Homepage is missing #' + id + '.'); }
 if (!home.includes('assets/css/marketing-experience.css')) errors.push('Homepage is missing the marketing experience stylesheet.');
