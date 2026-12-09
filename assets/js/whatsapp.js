@@ -21,7 +21,7 @@
         "Budget : " + (data.get("budget") || "À discuter"),
         "Détails : " + (data.get("details") || "Non précisés")
       ];
-      const projectUrl = "https://wa.me/" + number + "?text=" + encodeURIComponent(fields.join("\\n"));
+      const projectUrl = "https://wa.me/" + number + "?text=" + encodeURIComponent(fields.join("\n"));
       window.open(projectUrl, "_blank", "noopener,noreferrer");
       const note = document.querySelector("#project-form-note");
       if (note) note.textContent = "Votre message est prêt dans WhatsApp. Vérifiez-le puis envoyez-le.";
