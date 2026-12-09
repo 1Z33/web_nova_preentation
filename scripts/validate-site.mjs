@@ -8,7 +8,8 @@ const requiredScripts = [
   'assets/js/hero-3d.js',
   'assets/js/showroom.js',
   'assets/js/dashboard.js',
-  'assets/js/whatsapp.js'
+  'assets/js/whatsapp.js',
+  'assets/js/marketing-experience.js'
 ];
 const errors = [];
 
@@ -33,10 +34,16 @@ for (const file of requiredScripts) {
 }
 
 const home = fs.readFileSync('index.html', 'utf8');
+const marketingCss = 'assets/css/marketing-experience.css';
+if (!fs.existsSync(marketingCss)) errors.push('Missing immersive marketing stylesheet.');
 if (!home.includes('id="project-form"')) errors.push('Homepage is missing the project intake form.');
 if (!home.includes('assets/css/contact-form.css')) errors.push('Homepage is missing the project form stylesheet.');
 if (!home.includes('class="cinematic-journey"')) errors.push('Homepage is missing the immersive scroll chapter.');
 if (!home.includes('class="journey-canvas"')) errors.push('Homepage is missing the 3D cinematic canvas.');
+if ((home.match(/class="journey-chapter(?: is-active)?"/g) || []).length !== 7) errors.push('Immersive journey must contain seven narrative chapters.');
+for (const id of ['merchant-lab','merchant-name','merchant-sector','merchant-photo','sim-visitors','sim-conversion','sim-basket','sim-revenue','preview-store']) { if (!home.includes('id="' + id + '"')) errors.push('Homepage is missing #' + id + '.'); }
+if (!home.includes('assets/css/marketing-experience.css')) errors.push('Homepage is missing the marketing experience stylesheet.');
+if (!home.includes('assets/js/marketing-experience.js')) errors.push('Homepage is missing the marketing experience script.');
 const showroomScript = fs.readFileSync('assets/js/showroom.js', 'utf8');
 const showroomPhotos = (showroomScript.match(/photo:"https:\\/\\/images\\.unsplash\\.com/g) || []).length;
 if (showroomPhotos < 8) errors.push('Showroom catalogue must keep real product photography for all demo products.');
