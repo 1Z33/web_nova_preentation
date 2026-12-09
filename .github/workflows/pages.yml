@@ -30,6 +30,7 @@ jobs:
           node --check assets/js/whatsapp.js
           node --check assets/js/hero-3d.js
           node --check assets/js/cinematic.js
+          node --check assets/js/marketing-experience.js
       - name: Validate local page assets
         run: node scripts/validate-site.mjs
       - name: Upload static site
