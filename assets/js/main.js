@@ -98,6 +98,9 @@
     const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
     const count = cart.reduce((sum, item) => sum + item.quantity, 0);
     const orderNumber = "WN-" + String(Date.now()).slice(-6);
+    const savedOrders = JSON.parse(localStorage.getItem("webnova_orders") || "[]");
+    savedOrders.unshift({ id: orderNumber, createdAt: new Date().toISOString(), items: cart.map(item => ({ id: item.id, name: item.name, qty: item.quantity, price: item.price })), total, status: "Nouvelle" });
+    localStorage.setItem("webnova_orders", JSON.stringify(savedOrders));
     document.querySelector("#dash-sales").textContent = money(347 + total);
     document.querySelector("#dash-orders").textContent = String(12 + 1);
     document.querySelector("#dash-new-order").textContent = "1 commande simulée";
