@@ -167,9 +167,9 @@ const loadThree=async()=>{
    const scaled=p*(keyframes.length-1),idx=Math.min(keyframes.length-2,Math.floor(scaled)),f=scaled-idx;
    const a=keyframes[idx],b=keyframes[idx+1],e=f*f*(3-2*f);
    camera.position.set(smooth(a.x,b.x,e),smooth(a.y,b.y,e),smooth(a.z,b.z,e));
-   camera.lookAt(smooth(a.lookX,b.lookX,e),smooth(a.lookY,b.lookY,e),0);
+   camera.lookAt(smooth(a.lookX,b.lookX,e),smooth(a.lookY,b.lookY,e)+(mobile?1.05:0),0);
    camera.rotation.z=smooth(a.roll,b.roll,e);
-   const segment=p*scenes.length,active=Math.min(scenes.length-1,Math.floor(segment)),mix=segment-active;
+   const segment=p*(scenes.length-1),active=Math.min(scenes.length-1,Math.floor(segment)),mix=segment-active;
    scenes.forEach((g,i)=>{
     const isCurrent=i===active,isNext=i===active+1;
     g.visible=isCurrent||isNext;
