@@ -195,6 +195,7 @@ const loadThree=async()=>{
    frame=requestAnimationFrame(animate);
    currentProgress+=(targetProgress-currentProgress)*.12;
    if(Math.abs(targetProgress-currentProgress)<.0005)currentProgress=targetProgress;
+   updateCopy(currentProgress);
    const time=clock.getElapsedTime();
    pose(currentProgress,time);
    renderer.render(scene,camera);
@@ -202,7 +203,6 @@ const loadThree=async()=>{
   function onScroll(){
    const rect=journey.getBoundingClientRect();
    targetProgress=clamp(-rect.top/Math.max(1,rect.height-window.innerHeight),0,1);
-   updateCopy(targetProgress);
    if(visible&&!frame)animate();
   }
   const observer=new IntersectionObserver(entries=>{
