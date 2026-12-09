@@ -1,7 +1,7 @@
 /* Web Nova — cinematic scroll choreography */
 :root{--nova-copper:#b99568}
 html{scroll-padding-top:82px}
-body{overflow-x:hidden}
+body{overflow-x:clip}
 .hero{isolation:isolate}
 .hero-scene{position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none;opacity:.92}
 .hero-webgl{z-index:1}
