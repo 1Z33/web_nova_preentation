@@ -6,3 +6,48 @@
 @media(max-width:760px){.merchant-products article img{height:clamp(120px,34vw,190px)}}
 
 .merchant-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.merchant-actions button,.status-filter select{border:1px solid #cfc9bd;background:transparent;color:#292923;padding:10px 12px;font:inherit;font-size:10px}.status-filter{display:flex;align-items:center;gap:7px;font-size:10px;color:#77736c}.order-status{max-width:150px;border:1px solid #d4cbbb;background:#f8f6f1;color:#514a40;padding:7px;font:inherit;font-size:10px}.catalog-help{font-size:11px;color:#89847b;margin:-7px 0 20px}.stock-controls{display:flex;justify-content:space-between;align-items:center;margin:8px 16px 0;padding-top:10px;border-top:1px solid #e0dbd1}.stock-value{font-size:10px;color:#6f695f}.stock-actions{display:flex;gap:5px}.stock-actions button{width:29px;height:29px;border:1px solid #cfc9bd;background:transparent;color:#292923;font-size:17px;cursor:pointer}.stock-actions button:hover{background:#e8e2d7}@media(max-width:760px){.merchant-actions{width:100%}.merchant-actions button{flex:1}.status-filter{flex:1}.status-filter select{min-width:0;width:100%}.order-status{max-width:130px}}
+
+/* Merchant workspace — contrast and controls, same ink / ivory / bronze identity */
+.merchant{color:#24231f}
+.merchant-top .button-gold{background:#b28d5c;color:#171914;border:1px solid #9c784b;font-weight:600;min-height:48px;padding:15px 20px}
+.merchant-top .button-gold:hover{background:#d0b184;color:#111311}
+.demo-data-label{display:inline-flex;align-items:center;margin-top:14px;padding:8px 11px;border:1px solid #b79a70;background:#eee6d8;color:#715536;font-size:8px;font-weight:700;letter-spacing:.14em}
+.merchant-metrics article{background:#f7f4ed;border:1px solid #d2c8b8;min-height:145px;position:relative}
+.merchant-metrics article:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#ad895a}
+.merchant-metrics small{color:#655d51;font-weight:700;font-size:9px}
+.merchant-metrics strong{color:#22231f;font-variant-numeric:tabular-nums}
+.merchant-metrics span{color:#625d54;font-size:11px}
+.merchant-section-head h2{color:#25241f}
+.merchant-actions button,.status-filter select{background:#292b25;color:#f2eee5;border:1px solid #292b25;min-height:40px;font-weight:600;transition:background .2s,border-color .2s}
+.merchant-actions button:hover{background:#8c6d45;border-color:#8c6d45;color:#fff}
+.status-filter{color:#514b42;font-weight:600}
+.status-filter select{background:#f8f6f1;color:#292923;border-color:#b9ad9b}
+.orders-table-wrap{background:#f8f6f1;border:1px solid #d5cdbf}
+.orders-table{color:#282720}
+.orders-table th{background:#e9e3d8;color:#5e574c;font-weight:700}
+.orders-table td{color:#37352f}
+.orders-table tbody tr:hover{background:#f0ece4}
+.order-status{background:#fffdf8;color:#383329;border:1px solid #b9a98f;border-radius:0;min-height:34px;font-weight:600}
+.order-status:focus-visible,.merchant-actions button:focus-visible,.stock-actions button:focus-visible,.status-filter select:focus-visible{outline:2px solid #987347;outline-offset:3px}
+.catalog-state{color:#6d6252;font-weight:700}
+.catalog-help{color:#5d574e;line-height:1.7}
+.merchant-products article{background:#f8f6f1;border:1px solid #d5cdbf}
+.merchant-products article b{color:#25241f}
+.merchant-products article span{color:#625d54}
+.merchant-products article strong{color:#795b37;font-weight:700}
+.stock-controls{border-color:#d5cdbf}
+.stock-value{color:#49443b;font-weight:600}
+.stock-actions button{background:#292b25;color:#f4efe5;border:1px solid #292b25;font-weight:700}
+.stock-actions button:hover{background:#9a7950;color:#fff}
+.activity-section{margin-top:62px}
+.demo-activity{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.activity-item{display:flex;align-items:center;gap:13px;min-width:0;padding:17px 18px;background:#f7f4ed;border:1px solid #d8d0c2}
+.activity-marker{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#a98759;box-shadow:0 0 0 4px #e9dfcf}
+.activity-copy{display:grid;gap:5px;min-width:0;flex:1}
+.activity-copy strong{font-size:11px;color:#2d2a24;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.activity-copy span{font-size:10px;color:#635c51;line-height:1.5}
+.activity-item time{font-size:9px;color:#766a58;white-space:nowrap}
+.activity-empty{color:#625d54;font-size:12px}
+.demo-disclaimer{color:#70685d;font-size:9px;letter-spacing:.12em;line-height:1.8}
+@media(max-width:760px){.demo-activity{grid-template-columns:1fr}.merchant-actions button{background:#292b25;color:#f4efe5}.merchant-actions button:hover{background:#8c6d45}}
+@media(prefers-reduced-motion:reduce){.merchant-actions button,.stock-actions button{transition:none}}
