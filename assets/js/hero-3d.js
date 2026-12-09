@@ -8,7 +8,10 @@ const lowEnd=saveData||!!(navigator.connection&&/^(slow-2g|2g)$/.test(navigator.
 const hero=document.querySelector(".hero");
 const journey=document.querySelector(".cinematic-journey");
 async function boot(){
- if(reduceMotion||lowEnd)return;
+ if(reduceMotion||lowEnd){
+  if(journey){const chapters=[...journey.querySelectorAll(".journey-chapter")],bar=journey.querySelector(".journey-progress span"),counter=journey.querySelector(".journey-counter");let frame=0;const update=()=>{frame=0;const rect=journey.getBoundingClientRect(),travel=Math.max(1,rect.height-window.innerHeight),p=Math.max(0,Math.min(1,-rect.top/travel)),step=Math.min(chapters.length-1,Math.floor(p*chapters.length));chapters.forEach((node,i)=>{const active=i===step;node.classList.toggle("is-active",active);node.setAttribute("aria-hidden",active?"false":"true")});if(bar)bar.style.transform="scaleX("+p+")";if(counter)counter.innerHTML=String(step+1).padStart(2,"0")+" <i>/</i> "+String(chapters.length).padStart(2,"0")};const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};window.addEventListener("scroll",schedule,{passive:true});window.addEventListener("resize",schedule,{passive:true});update()}
+  return;
+ }
  let THREE;
  try{THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js")}
  catch(error){console.info("Web Nova 3D indisponible : le contenu éditorial reste accessible.",error);return}
