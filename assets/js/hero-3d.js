@@ -1,187 +1,108 @@
 (() => {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const hero = document.querySelector(".hero");
-  const journey = document.querySelector(".cinematic-journey");
-
-  async function boot() {
-    let THREE;
-    try {
-      THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
-    } catch (error) {
-      console.info("Web Nova 3D unavailable; text and photographic content remain available.", error);
-      return;
-    }
-
-    // HERO — sculpture signature, indépendante de la scène de défilement.
-    if (hero && !reduceMotion) {
-      const canvas = document.createElement("canvas");
-      canvas.className = "hero-webgl";
-      canvas.setAttribute("aria-hidden", "true");
-      hero.prepend(canvas);
-      try {
-        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
-        renderer.setSize(hero.clientWidth, hero.clientHeight, false);
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(34, hero.clientWidth / hero.clientHeight, .1, 100);
-        camera.position.set(0, 0, 8);
-        const sculpture = new THREE.Group();
-        scene.add(sculpture);
-        const knot = new THREE.Mesh(
-          new THREE.TorusKnotGeometry(1.5, .018, 220, 10, 2, 5),
-          new THREE.MeshPhysicalMaterial({ color: 0xc7a879, metalness: .78, roughness: .2, clearcoat: 1, transparent: true, opacity: .82 })
-        );
-        sculpture.add(knot);
-        const core = new THREE.Mesh(
-          new THREE.IcosahedronGeometry(.82, 2),
-          new THREE.MeshPhysicalMaterial({ color: 0x9b7950, metalness: .35, roughness: .16, transmission: .55, thickness: .8, transparent: true, opacity: .5 })
-        );
-        sculpture.add(core);
-        scene.add(new THREE.AmbientLight(0xe8d7bd, 1.35));
-        const key = new THREE.PointLight(0xd9b985, 38, 18); key.position.set(3, 3, 5); scene.add(key);
-        const rim = new THREE.PointLight(0x8c7354, 25, 16); rim.position.set(-4, -2, -2); scene.add(rim);
-        const resize = () => {
-          const w = hero.clientWidth, h = hero.clientHeight;
-          if (!w || !h) return;
-          camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false);
-        };
-        window.addEventListener("resize", resize, { passive: true });
-        let raf = 0, active = false;
-        const animate = () => {
-          if (!active) return;
-          raf = requestAnimationFrame(animate);
-          sculpture.rotation.y += .002;
-          sculpture.rotation.x = Math.sin(performance.now() * .0002) * .07;
-          knot.rotation.z -= .001;
-          renderer.render(scene, camera);
-        };
-        const observer = new IntersectionObserver(entries => {
-          active = entries[0].isIntersecting;
-          if (active && !raf) animate();
-          if (!active) { cancelAnimationFrame(raf); raf = 0; }
-        }, { threshold: 0 });
-        observer.observe(hero);
-        resize();
-      } catch (error) {
-        canvas.remove();
-        console.info("Hero WebGL fallback active.", error);
-      }
-    }
-
-    // SCROLL CHAPTERS — une scène 3D abstraite qui évolue avec les trois actes.
-    if (journey) {
-      const canvas = journey.querySelector(".journey-canvas");
-      const stage = journey.querySelector(".journey-stage");
-      const chapters = [...journey.querySelectorAll(".journey-chapter")];
-      const progressBar = journey.querySelector(".journey-progress span");
-      const counter = journey.querySelector(".journey-counter");
-      try {
-        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
-        renderer.setSize(stage.clientWidth, stage.clientHeight, false);
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(38, stage.clientWidth / stage.clientHeight, .1, 100);
-        camera.position.set(0, 0, 8.5);
-
-        const sculpture = new THREE.Group();
-        scene.add(sculpture);
-        const gold = new THREE.MeshPhysicalMaterial({ color: 0xc7a879, metalness: .82, roughness: .2, clearcoat: 1 });
-        const darkGold = new THREE.MeshStandardMaterial({ color: 0x806342, metalness: .8, roughness: .32, wireframe: true });
-        const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.45, .026, 240, 12, 2, 5), gold);
-        sculpture.add(knot);
-        const haloA = new THREE.Mesh(new THREE.TorusGeometry(2.05, .009, 8, 180), darkGold);
-        const haloB = new THREE.Mesh(new THREE.TorusGeometry(2.35, .007, 8, 180), gold);
-        sculpture.add(haloA, haloB);
-        const crystal = new THREE.Mesh(new THREE.IcosahedronGeometry(.56, 1), new THREE.MeshPhysicalMaterial({
-          color: 0xbba17b, metalness: .25, roughness: .08, transmission: .72, thickness: 1.2, transparent: true, opacity: .68
-        }));
-        sculpture.add(crystal);
-
-        const particleCount = 420;
-        const positions = new Float32Array(particleCount * 3);
-        for (let i = 0; i < particleCount; i++) {
-          const a = i * 2.399963, radius = 2.7 + (i % 17) * .095;
-          positions[i * 3] = Math.cos(a) * radius;
-          positions[i * 3 + 1] = Math.sin(a * .83) * (1.3 + (i % 9) * .08);
-          positions[i * 3 + 2] = Math.sin(a) * radius * .45;
-        }
-        const particleGeometry = new THREE.BufferGeometry();
-        particleGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-        const particles = new THREE.Points(particleGeometry, new THREE.PointsMaterial({ color: 0xc7a879, size: .018, transparent: true, opacity: .7 }));
-        scene.add(particles);
-
-        scene.add(new THREE.AmbientLight(0xb9a68b, 1.15));
-        const key = new THREE.PointLight(0xd7b77e, 46, 22); key.position.set(3, 4, 5); scene.add(key);
-        const rim = new THREE.PointLight(0x82613e, 34, 18); rim.position.set(-4, -2, -3); scene.add(rim);
-
-        let scrollProgress = 0, raf = 0, visible = false, lastStep = -1;
-        const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
-        function paint() {
-          const rect = journey.getBoundingClientRect();
-          const travel = Math.max(1, rect.height - window.innerHeight);
-          scrollProgress = clamp(-rect.top / travel, 0, 1);
-          const step = Math.min(2, Math.floor(scrollProgress * 3));
-          if (step !== lastStep) {
-            chapters.forEach((chapter, index) => {
-              chapter.classList.toggle("is-active", index === step);
-              chapter.setAttribute("aria-hidden", index === step ? "false" : "true");
-            });
-            counter.innerHTML = "0" + (step + 1) + " <i>/</i> 03";
-            lastStep = step;
-          }
-          progressBar.style.transform = "scaleX(" + scrollProgress + ")";
-          const eased = scrollProgress * scrollProgress * (3 - 2 * scrollProgress);
-          sculpture.rotation.y = eased * Math.PI * 2.2 + .25;
-          sculpture.rotation.x = .18 + Math.sin(eased * Math.PI * 2) * .34;
-          sculpture.rotation.z = eased * .75;
-          sculpture.position.x = 1.45 + Math.sin(eased * Math.PI * 2) * .42;
-          sculpture.position.y = Math.sin(eased * Math.PI * 3) * .22;
-          sculpture.scale.setScalar(1 + Math.sin(eased * Math.PI) * .13);
-          haloA.rotation.set(.7 + eased * 1.6, eased * 2.4, .2);
-          haloB.rotation.set(1.2, eased * -2.1, eased * 1.5);
-          particles.rotation.y = -eased * 1.2;
-          camera.position.x = .25 + Math.sin(eased * Math.PI * 2) * .22;
-          camera.position.y = Math.cos(eased * Math.PI * 2) * .12;
-          camera.position.z = 8.5 - Math.sin(eased * Math.PI) * .65;
-          camera.lookAt(0, 0, 0);
-          renderer.render(scene, camera);
-        }
-        function animate() {
-          if (!visible || reduceMotion) return;
-          knot.rotation.z += .0015;
-          particles.rotation.z += .00025;
-          renderer.render(scene, camera);
-          raf = requestAnimationFrame(animate);
-        }
-        function onScroll() {
-          paint();
-          if (visible && !reduceMotion && !raf) animate();
-        }
-        const resize = () => {
-          const w = stage.clientWidth, h = stage.clientHeight;
-          if (!w || !h) return;
-          camera.aspect = w / h; camera.updateProjectionMatrix();
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
-          renderer.setSize(w, h, false);
-          paint();
-        };
-        window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", resize, { passive: true });
-        const observer = new IntersectionObserver(entries => {
-          visible = entries[0].isIntersecting;
-          if (visible) { paint(); if (!reduceMotion && !raf) animate(); }
-          else { cancelAnimationFrame(raf); raf = 0; }
-        }, { threshold: 0 });
-        observer.observe(journey);
-        resize();
-        paint();
-        journey.classList.add("is-rendered");
-      } catch (error) {
-        console.info("Scroll scene unavailable; editorial chapters remain readable.", error);
-      }
-    }
+"use strict";
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hero=document.querySelector(".hero");
+const journey=document.querySelector(".cinematic-journey");
+async function boot(){
+ let THREE;
+ try{THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js")}
+ catch(error){console.info("Web Nova 3D indisponible : le contenu éditorial reste accessible.",error);return}
+ // Signature 3D du hero, légère et indépendante du récit commercial.
+ if(hero&&!reduceMotion){
+  const canvas=document.createElement("canvas");canvas.className="hero-webgl";canvas.setAttribute("aria-hidden","true");hero.prepend(canvas);
+  try{
+   const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"low-power"});
+   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.setSize(hero.clientWidth,hero.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
+   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,hero.clientWidth/hero.clientHeight,.1,100);camera.position.set(0,0,8);
+   const group=new THREE.Group();scene.add(group);
+   const metal=new THREE.MeshPhysicalMaterial({color:0xc7a879,metalness:.78,roughness:.2,clearcoat:1,transparent:true,opacity:.72});
+   const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.5,.018,190,9,2,5),metal);group.add(knot);
+   const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.8,2),new THREE.MeshPhysicalMaterial({color:0x9b7950,metalness:.3,roughness:.18,transmission:.5,thickness:.8,transparent:true,opacity:.4}));group.add(core);
+   scene.add(new THREE.AmbientLight(0xe8d7bd,1.2));const key=new THREE.PointLight(0xd9b985,32,18);key.position.set(3,3,5);scene.add(key);
+   let raf=0,visible=false;const resize=()=>{const w=hero.clientWidth,h=hero.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};
+   const animate=()=>{if(!visible)return;raf=requestAnimationFrame(animate);group.rotation.y+=.0018;group.rotation.x=Math.sin(performance.now()*.0002)*.06;renderer.render(scene,camera)};
+   const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!raf)animate();else{cancelAnimationFrame(raf);raf=0}},{threshold:0});observer.observe(hero);
+   window.addEventListener("resize",resize,{passive:true});resize();
+  }catch(error){canvas.remove();console.info("Repli visuel du hero activé.",error)}
+ }
+ // Parcours 3D : architecture de boutique, cadres de vitrine et surfaces digitales.
+ if(!journey)return;
+ const canvas=journey.querySelector(".journey-canvas"),stage=journey.querySelector(".journey-stage");
+ const chapters=[...journey.querySelectorAll(".journey-chapter")],progressBar=journey.querySelector(".journey-progress span"),counter=journey.querySelector(".journey-counter");
+ if(!canvas||!stage||!chapters.length)return;
+ try{
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"low-power"});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.2));renderer.setSize(stage.clientWidth,stage.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
+  const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x111311,12,27);
+  const camera=new THREE.PerspectiveCamera(37,stage.clientWidth/stage.clientHeight,.1,80);
+  const architecture=new THREE.Group();scene.add(architecture);
+  const mat=(color,metalness=0,roughness=.55,extra={})=>new THREE.MeshStandardMaterial({color,metalness,roughness,...extra});
+  const stone=mat(0x827967,.18,.72),dark=mat(0x24251f,.3,.4),bronze=mat(0xb99568,.78,.25),floorMat=mat(0x3b382f,.18,.62);
+  const glass=new THREE.MeshPhysicalMaterial({color:0xc9bda8,metalness:.08,roughness:.12,transmission:.55,transparent:true,opacity:.34,thickness:.4});
+  const addBox=(parent,w,h,d,x,y,z,material)=>{const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);mesh.position.set(x,y,z);parent.add(mesh);return mesh};
+  // Sol et murs architecturaux.
+  addBox(architecture,9,.18,8,4.2,-.12,0,floorMat);
+  addBox(architecture,8,4.7,.22,4.2,2.25,-3.65,stone);
+  addBox(architecture,.28,4.8,7.2,.15,2.3,0,dark);
+  addBox(architecture,.28,4.8,7.2,8.25,2.3,0,dark);
+  // Cadres métalliques de la vitrine et montants.
+  const frameX=4.35,frameY=2.15,frameZ=1.9,frameW=3.55,frameH=3.5;
+  addBox(architecture,.075,frameH,.08,frameX-frameW/2,frameY,frameZ,bronze);
+  addBox(architecture,.075,frameH,.08,frameX+frameW/2,frameY,frameZ,bronze);
+  addBox(architecture,frameW,.075,.08,frameX,frameY+frameH/2,frameZ,bronze);
+  addBox(architecture,frameW,.075,.08,frameX,frameY-frameH/2,frameZ,bronze);
+  const glassPanel=addBox(architecture,frameW-.18,frameH-.18,.025,frameX,frameY,frameZ-.08,glass);
+  // Présentoirs, étagères et lumière linéaire.
+  for(let i=0;i<3;i++){
+   const x=2.2+i*2.05;
+   addBox(architecture,1.15,.16,.95,x,.2,1.15,stone);
+   addBox(architecture,.035,1.8,.035,x-.5,1.1,.72,bronze);
+   addBox(architecture,.035,1.8,.035,x+.5,1.1,.72,bronze);
+   addBox(architecture,1.05,.045,.045,x,1.95,.72,bronze);
+   const pedestal=addBox(architecture,.72,.72,.72,x,.62,1.15,dark);
+   pedestal.rotation.y=.08*i;
   }
-  boot();
+  for(let i=0;i<5;i++)addBox(architecture,1.05,.045,.38,1.35+i*1.15,3.75,-3.48,bronze);
+  // Panneaux digitaux qui se révèlent dans la seconde moitié du parcours.
+  const digital=new THREE.Group();architecture.add(digital);
+  const panelMat=new THREE.MeshPhysicalMaterial({color:0xe8e1d4,metalness:.12,roughness:.28,transparent:true,opacity:.9});
+  addBox(digital,2.25,2.9,.07,6.25,2.0,2.2,dark);
+  addBox(digital,2.08,2.72,.025,6.25,2.0,2.16,panelMat);
+  for(let i=0;i<4;i++)addBox(digital,1.5,.045,.035,6.25,2.75-i*.43,2.12,bronze);
+  digital.scale.setScalar(.72);digital.position.y=-.25;
+  // Éclairage doux de type galerie commerciale.
+  scene.add(new THREE.AmbientLight(0xe8deca,1.35));
+  const key=new THREE.DirectionalLight(0xffe2b7,2.1);key.position.set(2,7,5);scene.add(key);
+  const rim=new THREE.PointLight(0xb99568,28,18);rim.position.set(7,4,1);scene.add(rim);
+  const fill=new THREE.PointLight(0x9a927e,14,15);fill.position.set(1,2,-3);scene.add(fill);
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));let currentStep=-1,visible=false,raf=0,scrollProgress=0;
+  function renderAtProgress(){
+   const rect=journey.getBoundingClientRect(),travel=Math.max(1,rect.height-window.innerHeight);
+   scrollProgress=clamp(-rect.top/travel,0,1);
+   const step=Math.min(chapters.length-1,Math.floor(scrollProgress*chapters.length));
+   if(step!==currentStep){
+    chapters.forEach((chapter,i)=>{const active=i===step;chapter.classList.toggle("is-active",active);chapter.setAttribute("aria-hidden",active?"false":"true")});
+    if(counter)counter.innerHTML=String(step+1).padStart(2,"0")+" <i>/</i> "+String(chapters.length).padStart(2,"0");
+    currentStep=step;
+   }
+   if(progressBar)progressBar.style.transform="scaleX("+scrollProgress+")";
+   const eased=scrollProgress*scrollProgress*(3-2*scrollProgress);
+   // La caméra traverse doucement la boutique, puis s'approche de la vitrine numérique.
+   camera.position.set(2.9+Math.sin(eased*Math.PI)*.75+eased*.55,2.45+Math.sin(eased*Math.PI*2)*.12,9.6-eased*1.35);
+   camera.lookAt(4.15+eased*.45,1.55+eased*.12,.15);
+   architecture.rotation.y=Math.sin(eased*Math.PI*2)*.035;
+   digital.scale.setScalar(.72+Math.max(0,(eased-.32)/.68)*.28);
+   digital.position.y=-.25+Math.max(0,(eased-.32)/.68)*.25;
+   glassPanel.material.opacity=.18+eased*.22;
+   renderer.render(scene,camera);
+  }
+  function animate(){if(!visible||reduceMotion)return;raf=requestAnimationFrame(animate);architecture.rotation.y+=.00018;renderer.render(scene,camera)}
+  function onScroll(){renderAtProgress();if(visible&&!reduceMotion&&!raf)animate()}
+  function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.2));renderer.setSize(w,h,false);renderAtProgress()}
+  window.addEventListener("scroll",onScroll,{passive:true});window.addEventListener("resize",resize,{passive:true});
+  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible){renderAtProgress();if(!reduceMotion&&!raf)animate()}else{cancelAnimationFrame(raf);raf=0}},{threshold:0});
+  observer.observe(journey);resize();renderAtProgress();journey.classList.add("is-rendered");
+ }catch(error){console.info("Scène architecturale 3D indisponible ; version photographique conservée.",error)}
+}
+boot();
 })();
