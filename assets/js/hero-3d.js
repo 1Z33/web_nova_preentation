@@ -1,9 +1,14 @@
 (() => {
 "use strict";
 const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const saveData=!!(navigator.connection&&navigator.connection.saveData);
+const isSmall=window.matchMedia("(max-width: 760px)").matches;
+const pixelRatio=Math.min(window.devicePixelRatio||1,isSmall?0.85:1.1);
+const lowEnd=saveData||!!(navigator.connection&&/^(slow-2g|2g)$/.test(navigator.connection.effectiveType||""));
 const hero=document.querySelector(".hero");
 const journey=document.querySelector(".cinematic-journey");
 async function boot(){
+ if(reduceMotion||lowEnd)return;
  let THREE;
  try{THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js")}
  catch(error){console.info("Web Nova 3D indisponible : le contenu éditorial reste accessible.",error);return}
@@ -11,17 +16,18 @@ async function boot(){
  if(hero&&!reduceMotion){
   const canvas=document.createElement("canvas");canvas.className="hero-webgl";canvas.setAttribute("aria-hidden","true");hero.prepend(canvas);
   try{
-   const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"low-power"});
-   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));renderer.setSize(hero.clientWidth,hero.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
+   const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!isSmall,powerPreference:"low-power",stencil:false,preserveDrawingBuffer:false});
+   renderer.setPixelRatio(pixelRatio);renderer.setSize(hero.clientWidth,hero.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
    const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(34,hero.clientWidth/hero.clientHeight,.1,100);camera.position.set(0,0,8);
    const group=new THREE.Group();scene.add(group);
    const metal=new THREE.MeshPhysicalMaterial({color:0xc7a879,metalness:.78,roughness:.2,clearcoat:1,transparent:true,opacity:.72});
-   const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.5,.018,190,9,2,5),metal);group.add(knot);
+   const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.5,.018,96,6,2,5),metal);group.add(knot);
    const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.8,2),new THREE.MeshPhysicalMaterial({color:0x9b7950,metalness:.3,roughness:.18,transmission:.5,thickness:.8,transparent:true,opacity:.4}));group.add(core);
    scene.add(new THREE.AmbientLight(0xe8d7bd,1.2));const key=new THREE.PointLight(0xd9b985,32,18);key.position.set(3,3,5);scene.add(key);
-   let raf=0,visible=false;const resize=()=>{const w=hero.clientWidth,h=hero.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};
+   let raf=0,visible=false,lastFrame=0;const resize=()=>{const w=hero.clientWidth,h=hero.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};
    const animate=()=>{if(!visible)return;raf=requestAnimationFrame(animate);group.rotation.y+=.0018;group.rotation.x=Math.sin(performance.now()*.0002)*.06;renderer.render(scene,camera)};
    const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!raf)animate();else{cancelAnimationFrame(raf);raf=0}},{threshold:0});observer.observe(hero);
+   document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(visible&&!raf)animate()});
    window.addEventListener("resize",resize,{passive:true});resize();
   }catch(error){canvas.remove();console.info("Repli visuel du hero activé.",error)}
  }
@@ -31,8 +37,8 @@ async function boot(){
  const chapters=[...journey.querySelectorAll(".journey-chapter")],progressBar=journey.querySelector(".journey-progress span"),counter=journey.querySelector(".journey-counter");
  if(!canvas||!stage||!chapters.length)return;
  try{
-  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"low-power"});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.2));renderer.setSize(stage.clientWidth,stage.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!isSmall,powerPreference:"low-power",stencil:false,preserveDrawingBuffer:false});
+  renderer.setPixelRatio(pixelRatio);renderer.setSize(stage.clientWidth,stage.clientHeight,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
   const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x111311,12,27);
   const camera=new THREE.PerspectiveCamera(37,stage.clientWidth/stage.clientHeight,.1,80);
   const architecture=new THREE.Group();scene.add(architecture);
@@ -75,7 +81,7 @@ async function boot(){
   const key=new THREE.DirectionalLight(0xffe2b7,2.1);key.position.set(2,7,5);scene.add(key);
   const rim=new THREE.PointLight(0xb99568,28,18);rim.position.set(7,4,1);scene.add(rim);
   const fill=new THREE.PointLight(0x9a927e,14,15);fill.position.set(1,2,-3);scene.add(fill);
-  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));let currentStep=-1,visible=false,raf=0,scrollProgress=0;
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));let currentStep=-1,visible=false,scrollFrame=0,scrollProgress=0;
   function renderAtProgress(){
    const rect=journey.getBoundingClientRect(),travel=Math.max(1,rect.height-window.innerHeight);
    scrollProgress=clamp(-rect.top/travel,0,1);
@@ -96,11 +102,10 @@ async function boot(){
    glassPanel.material.opacity=.18+eased*.22;
    renderer.render(scene,camera);
   }
-  function animate(){if(!visible||reduceMotion)return;raf=requestAnimationFrame(animate);architecture.rotation.y+=.00018;renderer.render(scene,camera)}
-  function onScroll(){renderAtProgress();if(visible&&!reduceMotion&&!raf)animate()}
-  function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.2));renderer.setSize(w,h,false);renderAtProgress()}
+  function onScroll(){if(!visible||scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;renderAtProgress()})}
+  function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setPixelRatio(pixelRatio);renderer.setSize(w,h,false);if(visible)renderAtProgress()}
   window.addEventListener("scroll",onScroll,{passive:true});window.addEventListener("resize",resize,{passive:true});
-  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible){renderAtProgress();if(!reduceMotion&&!raf)animate()}else{cancelAnimationFrame(raf);raf=0}},{threshold:0});
+  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)renderAtProgress();else{cancelAnimationFrame(scrollFrame);scrollFrame=0}},{threshold:0});
   observer.observe(journey);resize();renderAtProgress();journey.classList.add("is-rendered");
  }catch(error){console.info("Scène architecturale 3D indisponible ; version photographique conservée.",error)}
 }
