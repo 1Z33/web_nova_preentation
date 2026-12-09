@@ -51,3 +51,16 @@ Le workflow `.github/workflows/pages.yml` déploie le contenu statique à chaque
 Les produits, prix et commandes sont fictifs. Les commandes sont enregistrées uniquement dans le stockage local du navigateur : elles ne sont ni centralisées ni partagées entre appareils ou visiteurs. Les statuts de commande et les stocks modifiés dans le dashboard restent des données locales de démonstration. Il n'y a pas de compte sécurisé, de gestion de stock serveur, ni de paiement réel. Ces fonctions nécessiteront un backend ou un service externe.
 
 Le site est une démonstration statique évolutive. La scène 3D du hero utilise Three.js via CDN et reste décorative. La gestion complète du catalogue et les intégrations de paiement restent des étapes de développement distinctes.
+
+
+## Expérience marketing immersive
+
+La page d'accueil propose un parcours cinématique en sept scènes : découverte de la boutique, limites des horaires, transformation digitale, personnalisation, parcours client, pilotage et prise de contact.
+
+- La scène Three.js représente une architecture commerciale, une vitrine et des panneaux digitaux. Le texte et les commandes restent en HTML.
+- Le laboratoire permet de prévisualiser le nom, le secteur et la couleur d'une boutique. Une photo facultative est utilisée localement dans le navigateur et n'est pas téléversée.
+- Le simulateur calcule des scénarios à partir de visiteurs, taux de conversion et panier moyen. Les résultats sont explicitement indicatifs et ne sont pas des promesses de chiffre d'affaires.
+- Les liens ouvrent le showroom et le dashboard de démonstration existants.
+- Le parcours respecte `prefers-reduced-motion` et conserve un fond photographique si WebGL n'est pas disponible.
+
+Pour tester : ouvrir `index.html`, parcourir les sept scènes, personnaliser la maquette, déplacer les trois curseurs du simulateur, ouvrir `showroom.html` et `dashboard.html`, puis utiliser « Parler de ma boutique » pour préremplir le formulaire de contact.
