@@ -10,7 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/cinematic.css">
   <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/cinematic.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -21,7 +23,6 @@
     </nav>
     <a class="header-cta" href="#contact">Parler de mon projet <span>↗</span></a>
   </header>
-
   <main id="top">
     <section class="hero">
       <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
@@ -33,13 +34,11 @@
       </div>
       <div class="hero-bottom"><span>Concevoir · Déployer · Faire grandir</span><a href="#vision">Défiler <span>↓</span></a><span class="hero-index">01 — 04</span></div>
     </section>
-
     <section id="vision" class="vision section-pad">
       <div class="section-kicker reveal">01 / Notre vision</div>
       <h2 class="vision-title reveal">Une boutique ne devrait jamais s’arrêter <em>à sa vitrine.</em></h2>
       <div class="vision-aside reveal"><p>Votre identité mérite mieux qu’une simple page web. Nous créons un espace où vos produits, votre histoire et votre service rencontrent vos clients, à toute heure et où qu’ils soient.</p><span>Une présence digitale à votre image.</span></div>
     </section>
-
     <section id="univers" class="univers section-pad">
       <div class="section-heading reveal"><div><div class="section-kicker">02 / Nos univers</div><h2>Chaque marque,<br><em>sa propre scène.</em></h2></div><p>Des expériences conçues autour de la personnalité de chaque boutique.</p></div>
       <div class="universe-list">
@@ -49,15 +48,11 @@
         <article class="universe-item reveal"><span class="item-number">04</span><div><h3>Chaussures & maroquinerie</h3><p>Le détail produit au centre de l’expérience.</p></div><span class="item-tag">COLLECTION</span><span class="item-arrow">↗</span></article>
       </div>
     </section>
-
     <section id="experience" class="experience">
-      <div class="experience-intro section-pad">
-        <div class="section-kicker reveal">03 / L’expérience interactive</div>
-        <div class="experience-heading reveal"><h2>Une boutique.<br><em>En mouvement.</em></h2><p>Voici un premier aperçu fonctionnel d’un univers marchand. Explorez les produits, ajoutez-les au panier et observez le récapitulatif de commande.</p></div>
-      </div>
+      <div class="experience-intro section-pad"><div class="section-kicker reveal">03 / L’expérience interactive</div><div class="experience-heading reveal"><h2>Une boutique.<br><em>En mouvement.</em></h2><p>Voici un premier aperçu fonctionnel d’un univers marchand. Explorez les produits, ajoutez-les au panier et observez le récapitulatif de commande.</p></div></div>
       <div class="demo-shop">
         <div class="shop-topbar"><div><span class="shop-mark">ATELIER <b>NOIR</b></span><span class="shop-caption">DEMO STORE BY WEB NOVA</span></div><div class="shop-categories"><span>Nouvelle collection</span><span>Accessoires</span><span>Maison</span></div><button class="cart-trigger" id="cart-trigger">Panier <span id="cart-count">0</span></button></div>
-        <div class="shop-banner"><div><span class="shop-overline">COLLECTION  /  2026</span><h3>Le goût des<br><em>pièces rares.</em></h3><p>Une sélection pensée pour durer.</p></div><span class="banner-number">A—026</span></div>
+        <div class="shop-banner"><div><span class="shop-overline">COLLECTION / 2026</span><h3>Le goût des<br><em>pièces rares.</em></h3><p>Une sélection pensée pour durer.</p></div><span class="banner-number">A—026</span></div>
         <div class="product-area"><div class="product-heading"><div><span class="shop-overline">LA SÉLECTION</span><h4>Pièces choisies</h4></div><span class="product-count">03 OBJETS</span></div>
           <div class="product-grid">
             <article class="product-card"><div class="product-visual visual-bag"><span class="visual-label">01 / ACCESSOIRE</span><div class="bag-shape"><i></i></div></div><div class="product-info"><div><h5>Le sac Sienna</h5><p>Cuir structuré · Brun</p></div><strong>145 $</strong></div><button class="add-product" data-product="sienna" data-name="Le sac Sienna" data-price="145">Ajouter au panier <span>+</span></button></article>
@@ -72,12 +67,9 @@
         <div class="dashboard-window reveal"><div class="dash-head"><span>ATELIER NOIR <small> / ADMINISTRATION</small></span><span class="dash-live"><i></i> DÉMO</span></div><div class="dash-body"><aside class="dash-side"><b>APERÇU</b><span>Vue générale</span><span>Commandes</span><span>Produits</span><span>Clients</span></aside><div class="dash-main"><div class="dash-welcome">Vue générale <small>Votre activité en un regard</small></div><div class="metric-grid"><div class="metric"><small>VENTES SIMULÉES</small><strong id="dash-sales">347 $</strong><span>+ aperçu de démonstration</span></div><div class="metric"><small>COMMANDES</small><strong id="dash-orders">12</strong><span id="dash-new-order">Données fictives</span></div><div class="metric"><small>PRODUITS</small><strong>24</strong><span>Catalogue de démonstration</span></div></div><div class="dash-table"><div><b>Activité récente</b><small>MISE À JOUR LOCALE</small></div><p id="dash-activity">Aucune nouvelle commande dans cette session.</p></div></div></div></div>
       </div>
     </section>
-
     <section class="method section-pad"><div class="section-kicker reveal">04 / Notre méthode</div><h2 class="reveal">Une idée claire.<br><em>Une exécution soignée.</em></h2><div class="method-steps"><article class="reveal"><span>01</span><h3>Comprendre</h3><p>Votre marque, vos produits, vos clients et vos objectifs.</p></article><article class="reveal"><span>02</span><h3>Concevoir</h3><p>Une expérience digitale construite autour de votre identité.</p></article><article class="reveal"><span>03</span><h3>Déployer</h3><p>Une boutique adaptée aux usages de vos clients.</p></article><article class="reveal"><span>04</span><h3>Faire grandir</h3><p>Des outils pour suivre et développer votre activité.</p></article></div></section>
-
     <section id="contact" class="contact section-pad"><div class="section-kicker reveal">Votre prochain chapitre</div><div class="contact-row"><h2 class="reveal">Votre prochaine vitrine <em>commence ici.</em></h2><div class="contact-action reveal"><p>Parlons de votre boutique et de l’expérience que vous souhaitez offrir à vos clients.</p><a class="button button-gold" href="mailto:contact@webnova.studio?subject=Projet%20Web%20Nova">Parler de mon projet <span>↗</span></a></div></div><footer><a class="wordmark" href="#top">WEB NOVA<span>.</span></a><span>Lubumbashi · RDC</span><span>© 2026 Web Nova Studio</span></footer></section>
   </main>
-
   <div class="cart-panel" id="cart-panel" aria-hidden="true"><div class="cart-backdrop" id="cart-backdrop"></div><section class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title"><div class="cart-header"><div><span class="shop-overline">ATELIER NOIR</span><h3 id="cart-title">Votre panier</h3></div><button id="cart-close" aria-label="Fermer le panier">×</button></div><div id="cart-items" class="cart-items"><p class="empty-cart">Votre panier est encore vide.</p></div><div class="cart-summary"><div><span>Total estimé</span><strong id="cart-total">0 $</strong></div><button id="checkout-button" class="button button-dark">Simuler la commande <span>↗</span></button><small>Démo uniquement · Aucune transaction réelle</small></div></section></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
