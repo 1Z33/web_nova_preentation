@@ -35,6 +35,11 @@ for (const file of requiredScripts) {
 const home = fs.readFileSync('index.html', 'utf8');
 if (!home.includes('id="project-form"')) errors.push('Homepage is missing the project intake form.');
 if (!home.includes('assets/css/contact-form.css')) errors.push('Homepage is missing the project form stylesheet.');
+if (!home.includes('class="cinematic-journey"')) errors.push('Homepage is missing the immersive scroll chapter.');
+if (!home.includes('class="journey-canvas"')) errors.push('Homepage is missing the 3D cinematic canvas.');
+const homepagePhotos = (home.match(/<img[^>]+images\\.unsplash\\.com/g) || []).length;
+if (homepagePhotos < 3) errors.push('Homepage must show real product photographs in its demo catalogue.');
+
 
 const dashboard = fs.readFileSync('dashboard.html', 'utf8');
 for (const id of ['order-filter', 'export-orders', 'orders-body']) {
