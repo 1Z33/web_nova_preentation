@@ -45,7 +45,7 @@ for (const id of ['merchant-lab','merchant-name','merchant-sector','merchant-pho
 if (!home.includes('assets/css/marketing-experience.css')) errors.push('Homepage is missing the marketing experience stylesheet.');
 if (!home.includes('assets/js/marketing-experience.js')) errors.push('Homepage is missing the marketing experience script.');
 const showroomScript = fs.readFileSync('assets/js/showroom.js', 'utf8');
-const showroomPhotos = (showroomScript.match(/photo:"https:\\/\\/images\\.unsplash\\.com/g) || []).length;
+const showroomPhotos = showroomScript.split('photo:"https://images.unsplash.com').length - 1;
 if (showroomPhotos < 8) errors.push('Showroom catalogue must keep real product photography for all demo products.');
 
 const homepagePhotos = (home.match(/<img[^>]+images\.unsplash\.com/g) || []).length;
