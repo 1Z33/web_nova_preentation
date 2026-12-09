@@ -37,7 +37,7 @@ if (!home.includes('id="project-form"')) errors.push('Homepage is missing the pr
 if (!home.includes('assets/css/contact-form.css')) errors.push('Homepage is missing the project form stylesheet.');
 if (!home.includes('class="cinematic-journey"')) errors.push('Homepage is missing the immersive scroll chapter.');
 if (!home.includes('class="journey-canvas"')) errors.push('Homepage is missing the 3D cinematic canvas.');
-const homepagePhotos = (home.match(/<img[^>]+images\\.unsplash\\.com/g) || []).length;
+const homepagePhotos = (home.match(/<img[^>]+images\.unsplash\.com/g) || []).length;
 if (homepagePhotos < 3) errors.push('Homepage must show real product photographs in its demo catalogue.');
 
 
