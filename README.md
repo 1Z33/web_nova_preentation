@@ -1,60 +1,43 @@
 # Web Nova
 
-Studio digital premium basé sur la conception d'expériences e-commerce pour les boutiques et marques ambitieuses.
+Studio digital premium basé à Lubumbashi, RDC, spécialisé dans la conception d'expériences e-commerce pour les boutiques et marques ambitieuses.
 
-## État du projet
+## Technologie
 
-Le socle initial Next.js, TypeScript et Tailwind CSS est en place. La page d'accueil présente la direction artistique et les premières sections du parcours Web Nova. Le showroom et le dashboard restent à développer.
+- HTML5, CSS3 et JavaScript natif.
+- Aucun serveur ni étape de compilation nécessaire.
+- Animations d'apparition avec Intersection Observer.
+- Démonstration de panier et de commande exécutée dans le navigateur.
+- Mise en page responsive et prise en compte de `prefers-reduced-motion`.
 
-## Stack
+## Lancer le projet
 
-- Next.js 15
-- React 19
-- TypeScript
-- Tailwind CSS 4
-- Framer Motion
-- Lucide React
+Ouvrir simplement `index.html` dans un navigateur, ou utiliser l'aperçu local de VS Code.
 
-## Démarrage local
+## Publier sur GitHub Pages
 
-Prérequis : Node.js compatible avec la version de Next.js utilisée.
+1. Ouvrir **Settings** dans le dépôt GitHub.
+2. Aller dans **Pages**.
+3. Dans **Build and deployment**, choisir **Deploy from a branch**.
+4. Sélectionner la branche `main` et le dossier `/ (root)).
+5. Enregistrer. GitHub Pages publiera le site à partir de `index.html`.
 
-```bash
-npm install
-npm run dev
-```
+Le dépôt est prêt pour une publication statique. L'activation effective de GitHub Pages reste à faire dans les paramètres du dépôt si elle n'est pas déjà activée.
 
-Ouvrir ensuite http://localhost:3000.
+## Structure
 
-Commandes utiles :
+- `index.html` — page d'accueil et showroom de démonstration.
+- `assets/css/styles.css` — identité visuelle, responsive et animations.
+- `assets/js/main.js` — navigation, panier et simulation de commande.
+- `design/` — direction artistique et identité.
+- `showroom/` — spécification du showroom complet.
+- `dashboard/` — spécification de l'espace marchand.
+- `docs/` — documentation du projet.
 
-```bash
-npm run build
-npm run start
-npm run typecheck
-```
+## Limites de la démonstration
 
-## Organisation
+Les produits, prix, ventes et commandes sont fictifs. La commande simulée met à jour le dashboard dans la page ouverte, mais n'est pas enregistrée sur un serveur et n'est pas partagée entre plusieurs appareils ou visiteurs. Les comptes sécurisés, les paiements réels, la gestion multi-utilisateur et la persistance centralisée nécessiteront un backend ou un service externe.
 
-- `src/app/` — application Next.js et page d'accueil.
-- `design/` — direction artistique, identité visuelle et maquettes.
-- `showroom/` — spécification de la boutique interactive.
-- `dashboard/` — spécification de l'espace marchand de démonstration.
-- `docs/` — documentation produit et architecture.
+## Direction produit
 
-## Expérience cible
-
-1. Introduction cinématique de Web Nova.
-2. Présentation de la transformation digitale.
-3. Découverte des univers de boutiques.
-4. Exploration d'un showroom e-commerce interactif.
-5. Démonstration du tableau de bord marchand.
-6. Portfolio, processus et prise de contact.
-
-## Principes
-
-- Direction artistique premium et éditoriale.
-- Responsive, avec priorité à l'expérience mobile.
-- Animations utiles et respect de `prefers-reduced-motion`.
-- Données, boutiques, commandes et statistiques de démonstration explicitement fictives.
-- Les moyens de contact et de paiement seront adaptés au contexte de chaque client.
+Web Nova conserve son ambition : présentation cinématique, univers de boutiques distincts, showroom interactif, dashboard marchand, portfolio et parcours de contact. Le choix d'une architecture statique concerne le mode de publication, pas la direction créative du produit.
