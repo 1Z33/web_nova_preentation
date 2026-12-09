@@ -1,19 +1,49 @@
 import fs from 'node:fs';
 import path from 'node:path';
+
 const pages = ['index.html', 'showroom.html', 'dashboard.html'];
+const requiredScripts = [
+  'assets/js/main.js',
+  'assets/js/cinematic.js',
+  'assets/js/hero-3d.js',
+  'assets/js/showroom.js',
+  'assets/js/dashboard.js',
+  'assets/js/whatsapp.js'
+];
 const errors = [];
+
 for (const page of pages) {
-  if (!fs.existsSync(page)) { errors.push('Missing page: ' + page); continue; }
+  if (!fs.existsSync(page)) {
+    errors.push('Missing page: ' + page);
+    continue;
+  }
   const html = fs.readFileSync(page, 'utf8');
-  for (const match of html.matchAll(/(?:src|href)=\"([^\"]+)\"/g)) {
+  for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const target = match[1];
     if (/^(https?:|mailto:|#|javascript:)/i.test(target)) continue;
     const local = target.split('#')[0].split('?')[0];
-    if (local && !fs.existsSync(path.join('.', local))) errors.push(page + ' -> missing ' + local);
+    if (local && !fs.existsSync(path.join('.', local))) {
+      errors.push(page + ' -> missing ' + local);
+    }
   }
 }
-for (const file of ['assets/js/main.js', 'assets/js/showroom.js', 'assets/js/dashboard.js']) {
+
+for (const file of requiredScripts) {
   if (!fs.existsSync(file)) errors.push('Missing script: ' + file);
 }
-if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log('Static site checks passed: pages and local asset references exist.');
+
+const home = fs.readFileSync('index.html', 'utf8');
+if (!home.includes('id="project-form"')) errors.push('Homepage is missing the project intake form.');
+if (!home.includes('assets/css/contact-form.css')) errors.push('Homepage is missing the project form stylesheet.');
+
+const dashboard = fs.readFileSync('dashboard.html', 'utf8');
+for (const id of ['order-filter', 'export-orders', 'orders-body']) {
+  if (!dashboard.includes('id="' + id + '"')) errors.push('Dashboard is missing #' + id + '.');
+}
+if (!dashboard.includes('class="merchant-products"')) errors.push('Dashboard is missing the demo product catalogue.');
+
+if (errors.length) {
+  console.error(errors.join('\n'));
+  process.exit(1);
+}
+console.log('Static site checks passed: pages, local assets, project form and merchant controls exist.');
