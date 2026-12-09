@@ -1,52 +1,60 @@
 # Web Nova
 
-Expérience digitale premium de présentation et de démonstration de boutiques e-commerce.
+Studio digital premium basé sur la conception d'expériences e-commerce pour les boutiques et marques ambitieuses.
 
-## Objectif
+## État du projet
 
-Présenter les services Web Nova à travers une expérience immersive, un showroom e-commerce interactif et une démonstration d'espace marchand.
+Le socle initial Next.js, TypeScript et Tailwind CSS est en place. La page d'accueil présente la direction artistique et les premières sections du parcours Web Nova. Le showroom et le dashboard restent à développer.
 
-## Structure du projet
+## Stack
 
-- `design/` — direction artistique, identité visuelle, règles UI et références.
-- `showroom/` — boutique fictive interactive : catalogue, fiches produits, panier et commande simulée.
-- `dashboard/` — espace marchand de démonstration avec données fictives.
-- `docs/` — vision produit, parcours utilisateur et décisions techniques.
-
-## Stack cible
-
-- Next.js App Router
+- Next.js 15
+- React 19
 - TypeScript
-- Tailwind CSS
-- GSAP / ScrollTrigger pour les séquences de défilement
-- Framer Motion pour les interactions ciblées, si nécessaire
+- Tailwind CSS 4
+- Framer Motion
+- Lucide React
 
-## Démarrage
+## Démarrage local
 
-Le socle applicatif sera initialisé dans une étape dédiée. Une fois le projet configuré :
+Prérequis : Node.js compatible avec la version de Next.js utilisée.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Puis ouvrir http://localhost:3000.
+Ouvrir ensuite http://localhost:3000.
+
+Commandes utiles :
+
+```bash
+npm run build
+npm run start
+npm run typecheck
+```
+
+## Organisation
+
+- `src/app/` — application Next.js et page d'accueil.
+- `design/` — direction artistique, identité visuelle et maquettes.
+- `showroom/` — spécification de la boutique interactive.
+- `dashboard/` — spécification de l'espace marchand de démonstration.
+- `docs/` — documentation produit et architecture.
+
+## Expérience cible
+
+1. Introduction cinématique de Web Nova.
+2. Présentation de la transformation digitale.
+3. Découverte des univers de boutiques.
+4. Exploration d'un showroom e-commerce interactif.
+5. Démonstration du tableau de bord marchand.
+6. Portfolio, processus et prise de contact.
 
 ## Principes
 
-- Direction artistique premium, éditoriale et cohérente.
+- Direction artistique premium et éditoriale.
 - Responsive, avec priorité à l'expérience mobile.
-- Animations fluides, sans sacrifier les performances.
-- Respect de `prefers-reduced-motion`.
-- Toute donnée, boutique, commande et statistique de démonstration doit être explicitement fictive.
-- Les parcours WhatsApp et les moyens de paiement seront adaptés au contexte commercial de chaque client.
-
-## Parcours cible
-
-1. Introduction cinématique de Web Nova.
-2. Présentation du problème et de la transformation digitale.
-3. Découverte des univers de boutiques.
-4. Exploration du showroom interactif.
-5. Découverte du tableau de bord marchand.
-6. Présentation du portfolio et du processus de réalisation.
-7. Prise de contact et demande de projet.
+- Animations utiles et respect de `prefers-reduced-motion`.
+- Données, boutiques, commandes et statistiques de démonstration explicitement fictives.
+- Les moyens de contact et de paiement seront adaptés au contexte de chaque client.
