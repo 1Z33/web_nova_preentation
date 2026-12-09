@@ -1,6 +1,6 @@
 /* Web Nova — retail story in 3D */
 :root{--nova-bronze:#c7a16f;--nova-ink:#111311;--nova-paper:#e9e6de}
-.cinematic-journey{position:relative;height:700vh;background:#111311;color:#eee9df;isolation:isolate}
+.cinematic-journey{position:relative;height:560vh;background:#111311;color:#eee9df;isolation:isolate}
 .journey-stage{position:sticky;top:82px;height:calc(100svh - 82px);min-height:560px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 76% 48%,#343329 0%,#1b1e19 43%,#111311 78%)}
 .journey-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;opacity:.12;filter:saturate(.35) contrast(1.08);transform:scale(1.02)}
 .journey-stage:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#111311 0%,rgba(17,19,17,.98) 28%,rgba(17,19,17,.65) 52%,rgba(17,19,17,.08) 100%),linear-gradient(0deg,#111311 0%,transparent 24%,transparent 78%,rgba(17,19,17,.48))}
@@ -21,7 +21,7 @@
 .journey-cue{position:absolute;z-index:6;right:5%;bottom:19%;color:#d2b78f;font-size:8px;letter-spacing:.2em;text-transform:uppercase;writing-mode:vertical-rl}
 .journey-cue:before{content:"";display:inline-block;width:1px;height:44px;background:var(--nova-bronze);margin-bottom:12px}
 .journey-chapter [data-scene-cta]{display:inline-flex;margin-top:26px;color:var(--nova-bronze);font-size:10px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid rgba(185,149,104,.6);padding-bottom:8px}
-@media(max-width:760px){.cinematic-journey{height:630vh}.journey-stage{top:70px;height:calc(100svh - 70px);min-height:580px}.journey-photo{opacity:.08}.journey-stage:after{background:linear-gradient(90deg,rgba(13,15,13,.97),rgba(13,15,13,.7)),linear-gradient(0deg,#111311 0%,transparent 38%,rgba(17,19,17,.3))}.journey-canvas{opacity:.76}.journey-chapters{left:7%;right:7%;top:35%;width:auto;min-height:350px}.journey-chapter h2{font-size:clamp(37px,9.5vw,56px)}.journey-chapter p{font-size:12px;max-width:380px}.journey-cue{right:6%;bottom:9%}.journey-topline,.journey-bottom{left:7%;right:7%;font-size:7px}.journey-topline{top:18px}.journey-bottom{bottom:18px}}
+@media(max-width:760px){.cinematic-journey{height:560vh}.journey-stage{top:70px;height:calc(100svh - 70px);min-height:580px}.journey-photo{opacity:.08}.journey-stage:after{background:linear-gradient(90deg,rgba(13,15,13,.97),rgba(13,15,13,.7)),linear-gradient(0deg,#111311 0%,transparent 38%,rgba(17,19,17,.3))}.journey-canvas{opacity:.76}.journey-chapters{left:7%;right:7%;top:35%;width:auto;min-height:350px}.journey-chapter h2{font-size:clamp(37px,9.5vw,56px)}.journey-chapter p{font-size:12px;max-width:380px}.journey-cue{right:6%;bottom:9%}.journey-topline,.journey-bottom{left:7%;right:7%;font-size:7px}.journey-topline{top:18px}.journey-bottom{bottom:18px}}
 @media(prefers-reduced-motion:reduce){.journey-photo,.journey-chapter{transition:none}.journey-chapter{transform:none}.journey-chapter:not(.is-active){display:none}}
 /* Personalisation lab */
 .merchant-lab{background:#e9e6de;color:#191a17;padding:110px 5.2% 120px}
